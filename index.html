@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>El Universo en tus Manos - Tienda</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0b0e2e 0%, #1a1d3f 100%);
+            color: #e8eaf6;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #11153f 0%, #1c2059 100%);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-section img {
+            height: 80px;
+            border-radius: 8px;
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .carrito-btn {
+            background: linear-gradient(135deg, #4d5cff 0%, #3d4be0 100%);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(77, 92, 255, 0.3);
+        }
+
+        .carrito-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(77, 92, 255, 0.5);
+        }
+
+        .badge {
+            background: #ff4d4d;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .hero {
+            padding: 60px 40px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(29, 33, 71, 0.5) 0%, transparent 100%);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #fff 0%, #a8b3ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #b8c1ec;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .container {
+            padding: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .filtros {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .filtro-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .filtro-btn:hover, .filtro-btn.activo {
+            background: rgba(77, 92, 255, 0.3);
+            border-color: #4d5cff;
+            transform: translateY(-2px);
+        }
+
+        .productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #1b1f47 0%, #252a5e 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(77, 92, 255, 0.3);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 2px solid rgba(77, 92, 255, 0.3);
+            background: #1b1f47;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .card-precio {
+            font-size: 28px;
+            font-weight: 700;
+            color: #4d5cff;
+            margin-bottom: 20px;
+        }
+
+        .btn-agregar {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #4d5cff 0%, #3d4be0 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-agregar:hover {
+            background: linear-gradient(135deg, #3d4be0 0%, #2d3bc0 100%);
+            transform: scale(1.02);
+        }
+
+        .btn-agregar:active {
+            transform: scale(0.98);
+        }
+
+        .carrito-panel {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100vh;
+            background: linear-gradient(135deg, #15183d 0%, #1c2059 100%);
+            padding: 30px;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.5);
+            transition: right 0.4s ease;
+            overflow-y: auto;
+            z-index: 200;
+        }
+
+        .carrito-panel.activo {
+            right: 0;
+        }
+
+        .carrito-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .carrito-header h2 {
+            font-size: 28px;
+            color: #fff;
+        }
+
+        .btn-cerrar {
+            background: rgba(255, 77, 77, 0.2);
+            border: none;
+            color: #ff4d4d;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 20px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cerrar:hover {
+            background: rgba(255, 77, 77, 0.4);
+        }
+
+        .carrito-vacio {
+            text-align: center;
+            padding: 60px 20px;
+            color: #8891c7;
+            font-size: 18px;
+        }
+
+        .carrito-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .carrito-item-info h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .carrito-item-precio {
+            font-size: 18px;
+            font-weight: 700;
+            color: #4d5cff;
+        }
+
+        .btn-eliminar {
+            background: rgba(255, 77, 77, 0.2);
+            border: none;
+            color: #ff4d4d;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-eliminar:hover {
+            background: rgba(255, 77, 77, 0.4);
+        }
+
+        .carrito-footer {
+            position: sticky;
+            bottom: 0;
+            background: linear-gradient(135deg, #15183d 0%, #1c2059 100%);
+            padding: 25px 0;
+            margin-top: 30px;
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .total-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .total-label {
+            color: #b8c1ec;
+        }
+
+        .total-precio {
+            color: #4d5cff;
+            font-size: 32px;
+        }
+
+        .btn-finalizar {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-finalizar:hover {
+            background: linear-gradient(135deg, #45a049 0%, #3d8b40 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.5);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            z-index: 150;
+        }
+
+        .overlay.activo {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .carrito-panel {
+                width: 100%;
+                right: -100%;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .productos {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-section">
+            <img src="logo2.jpeg" alt="Logo" />
+            <div class="logo-text">OPTINOVA CORPORATIONS</div>
+        </div>
+        <button class="carrito-btn" onclick="toggleCarrito()">
+            <span>Carrito</span>
+            <span class="badge" id="contador">0</span>
+        </button>
+    </header>
+
+    <div class="hero">
+        <h1>El Universo en tus Manos</h1>
+        <p>Descubre materiales educativos, modelos 3D y experiencias de realidad aumentada para explorar el cosmos desde tu hogar</p>
+    </div>
+
+    <div class="container">
+        <div class="filtros">
+            <button class="filtro-btn activo" onclick="filtrarTodos()">Todos los productos</button>
+            <button class="filtro-btn" onclick="filtrarPrecio('menor')">Menor precio</button>
+            <button class="filtro-btn" onclick="filtrarPrecio('mayor')">Mayor precio</button>
+        </div>
+
+        <div class="productos" id="productos"></div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="toggleCarrito()"></div>
+
+    <div class="carrito-panel" id="carritoPanel">
+        <div class="carrito-header">
+            <h2>Mi Carrito</h2>
+            <button class="btn-cerrar" onclick="toggleCarrito()">✕</button>
+        </div>
+        
+        <div id="carritoContenido">
+            <div class="carrito-vacio">
+                Tu carrito está vacío
+            </div>
+        </div>
+
+        <div class="carrito-footer" id="carritoFooter" style="display: none;">
+            <div class="total-section">
+                <span class="total-label">Total:</span>
+                <span class="total-precio">$<span id="total">0</span></span>
+            </div>
+            <button class="btn-finalizar" onclick="finalizarCompra()">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <script>
+        let productos = [
+            { 
+                id: 1, 
+                nombre: "Proyector Holográfico Profesional Black Edition", 
+                precio: 24500, 
+                img: "22.jpeg", 
+                categoria: "proyectores", 
+                descripcion: "Diseño elegante en negro con lente de precisión óptica. Sistema de proyección profesional para visualizaciones astronómicas de alto impacto.",
+                orden: 1
+            },
+            { 
+                id: 2, 
+                nombre: "Proyector Holográfico Portátil Premium", 
+                precio: 18950, 
+                img: "11.jpeg", 
+                categoria: "proyectores", 
+                descripcion: "Proyector holográfico de caja gris con lente circular de alta definición. Transforma tu smartphone en un cine holográfico portátil del universo.",
+                orden: 2
+            },
+            { 
+                id: 3, 
+                nombre: "Proyector Holográfico Piramidal 3D", 
+                precio: 16750, 
+                img: "33.jpeg", 
+                categoria: "proyectores", 
+                descripcion: "Pirámide de cristal para hologramas 3D flotantes. Visualiza planetas, galaxias y constelaciones en 360° sobre tu dispositivo móvil.",
+                orden: 3
+            },
+            { 
+                id: 4, 
+                nombre: "Proyector Holográfico LED Ventilador", 
+                precio: 32800, 
+                img: "44.jpeg", 
+                categoria: "proyectores", 
+                descripcion: "Tecnología LED de ventilador holográfico de última generación. Proyecta imágenes del cosmos en el aire con efecto de levitación y rotación 3D.",
+                orden: 4
+            }
+        ];
+
+        let carrito = [];
+        let categoriaActual = 'todos';
+
+        function cargarProductos() {
+            const contenedor = document.getElementById("productos");
+            contenedor.innerHTML = '';
+            
+            const productosFiltrados = categoriaActual === 'todos' 
+                ? productos 
+                : productos.filter(p => p.categoria === categoriaActual);
+
+            productosFiltrados.forEach(p => {
+                contenedor.innerHTML += `
+                    <div class='card'>
+                        <img src='${p.img}' class='card-img' alt='${p.nombre}' onerror="this.style.display='none'" />
+                        <div class='card-content'>
+                            <h3 class='card-title'>${p.nombre}</h3>
+                            <div class='card-precio'>$${p.precio.toLocaleString()}</div>
+                            <button class='btn-agregar' onclick='agregar(${p.id})'>Agregar al carrito</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function agregar(id) {
+            const prod = productos.find(p => p.id === id);
+            carrito.push({...prod, uniqueId: Date.now()});
+            actualizarCarrito();
+            
+            const btn = event.target;
+            btn.textContent = 'Agregado';
+            setTimeout(() => {
+                btn.textContent = 'Agregar al carrito';
+            }, 1000);
+        }
+
+        function eliminar(uniqueId) {
+            carrito = carrito.filter(p => p.uniqueId !== uniqueId);
+            actualizarCarrito();
+        }
+
+        function actualizarCarrito() {
+            document.getElementById("contador").textContent = carrito.length;
+            
+            const contenido = document.getElementById("carritoContenido");
+            const footer = document.getElementById("carritoFooter");
+            
+            if (carrito.length === 0) {
+                contenido.innerHTML = '<div class="carrito-vacio">Tu carrito está vacío</div>';
+                footer.style.display = 'none';
+            } else {
+                let html = '';
+                let total = 0;
+                
+                carrito.forEach(p => {
+                    html += `
+                        <div class='carrito-item'>
+                            <div class='carrito-item-info'>
+                                <h4>${p.nombre}</h4>
+                                <div class='carrito-item-precio'>$${p.precio.toLocaleString()}</div>
+                            </div>
+                            <button class='btn-eliminar' onclick='eliminar(${p.uniqueId})'>Eliminar</button>
+                        </div>
+                    `;
+                    total += p.precio;
+                });
+                
+                contenido.innerHTML = html;
+                document.getElementById("total").textContent = total.toLocaleString();
+                footer.style.display = 'block';
+            }
+        }
+
+        function toggleCarrito() {
+            const panel = document.getElementById("carritoPanel");
+            const overlay = document.getElementById("overlay");
+            
+            panel.classList.toggle("activo");
+            overlay.classList.toggle("activo");
+        }
+
+        function filtrarCategoria(categoria) {
+            categoriaActual = categoria;
+            actualizarFiltros();
+            cargarProductos();
+        }
+
+        function filtrarTodos() {
+            categoriaActual = 'todos';
+            // Restaurar orden original por campo "orden"
+            productos.sort((a, b) => a.orden - b.orden);
+            actualizarFiltros();
+            cargarProductos();
+        }
+
+        function filtrarPrecio(orden) {
+            if (orden === 'menor') {
+                productos.sort((a, b) => a.precio - b.precio);
+            } else {
+                productos.sort((a, b) => b.precio - a.precio);
+            }
+            categoriaActual = 'todos';
+            actualizarFiltros();
+            cargarProductos();
+        }
+
+        function actualizarFiltros() {
+            document.querySelectorAll('.filtro-btn').forEach(btn => {
+                btn.classList.remove('activo');
+            });
+            if (event && event.target) {
+                event.target.classList.add('activo');
+            }
+        }
+
+        function finalizarCompra() {
+            if (carrito.length === 0) return;
+            
+            const total = carrito.reduce((sum, p) => sum + p.precio, 0);
+            alert(`¡Compra realizada con éxito!\n\nTotal: $${total.toLocaleString()}\n\nGracias por tu compra.`);
+            
+            carrito = [];
+            actualizarCarrito();
+            toggleCarrito();
+        }
+
+        cargarProductos();
+    </script>
+</body>
+</html>
